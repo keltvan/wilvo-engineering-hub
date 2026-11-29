@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <!-- Doel van "Openen met → WILVO Hub" in Verkenner (file_handlers in manifest.webmanifest). Bewust niet versleuteld:
      geen gegevens, alleen een keuze. De bestanden gaan via IndexedDB (zelfde site) naar het hulpmiddel, dat na
-     inloggen ?open leest. STEP gaat direct naar de 3D-viewer; bij alleen DXF's kies je viewer of nesting. -->
+     inloggen ?open leest. Bij een STEP kies je 3D-viewer of Werkvoorbereiding; bij alleen DXF's viewer of nesting. -->
 <style>
 @font-face { font-family: "Bitter"; font-weight: 100 900; font-display: swap; src: url(fonts/bitter.woff2) format("woff2"); }
 @font-face { font-family: "Roboto"; font-weight: 100 900; font-display: swap; src: url(fonts/roboto.woff2) format("woff2"); }
@@ -38,11 +38,19 @@ try { const t = localStorage.getItem("wilvo.hub.theme"); if (t === "night") docu
   <div class="keuze" id="keuze" hidden>
     <button type="button" data-tool="viewer"><b>Bekijken in de 3D-viewer</b><span>Bekijken en meten, zoals in eDrawings</span></button>
     <button type="button" data-tool="nesting"><b>Nesten</b><span>Platen & nesting: aantal platen en snijtijd</span></button>
+    <button type="button" data-tool="werkvoorbereiding"><b>Werkvoorbereiding</b><span>Plaatdeel: DXF, routing, stuklijst en meetrapport</span></button>
   </div>
 </main>
 <script>
 "use strict";
-const TOOLS = { viewer: "../generators/viewer/index.html?open", nesting: "../generators/nesting/index.html?open#nesting" };
+const TOOLS = { viewer: "../generators/viewer/index.html?open", nesting: "../generators/nesting/index.html?open#nesting", werkvoorbereiding: "../generators/werkvoorbereiding/index.html?open" };
+// welke keuzes bij deze bestanden: één STEP (eventueel met PDF's) = viewer of werkvoorbereiding; alleen DXF = viewer of nesten
+function keuzes(names) {
+  const step = names.filter(n => /\.(step|stp)$/i.test(n)).length, dxf = names.filter(n => /\.dxf$/i.test(n)).length;
+  if (dxf && dxf === names.length) return ["viewer", "nesting"];
+  if (step === 1 && !dxf) return ["viewer", "werkvoorbereiding"];
+  return ["viewer"];
+}
 function klaarzetten(files) {   // in IndexedDB; het hulpmiddel haalt ze er na het openen weer uit
   return new Promise((res, rej) => {
     const rq = indexedDB.open("wilvo-openen", 1);
@@ -81,12 +89,18 @@ if ("launchQueue" in window) launchQueue.setConsumer(async params => {
   const files = await Promise.all(params.files.map(h => h.getFile()));
   const names = files.map(f => f.name);
   document.getElementById("titel").textContent = files.length === 1 ? names[0] : `${files.length} bestanden`;
-  if (!files.every(f => /\.dxf$/i.test(f.name))) { document.getElementById("info").textContent = "Openen in de 3D-viewer …"; return naar("viewer", files); }
-  document.getElementById("info").textContent = files.length === 1 ? "Waar wil je deze DXF openen?" : names.join(", ");
+  const kies = keuzes(names);
+  if (kies.length === 1) { document.getElementById("info").textContent = "Openen in de 3D-viewer …"; return naar("viewer", files); }
+  document.getElementById("info").textContent = files.length === 1 ? `Waar wil je deze ${/\.dxf$/i.test(names[0]) ? "DXF" : "STEP"} openen?` : names.join(", ");
   document.getElementById("keuze").hidden = false;
-  document.querySelectorAll("#keuze button").forEach(b => b.onclick = () => naar(b.dataset.tool, files));
-  document.querySelector("#keuze button").focus();
+  document.querySelectorAll("#keuze button").forEach(b => { b.hidden = !kies.includes(b.dataset.tool); b.onclick = () => naar(b.dataset.tool, files); });
+  document.querySelector("#keuze button:not([hidden])").focus();
 });
+if (location.search.includes("selftest")) {
+  const t = [[["a.dxf"], "viewer,nesting"], [["a.step"], "viewer,werkvoorbereiding"], [["a.STP", "a.pdf"], "viewer,werkvoorbereiding"], [["a.step", "b.step"], "viewer"], [["a.step", "a.dxf"], "viewer"]];
+  const f = t.find(([n, w]) => keuzes(n).join() !== w);
+  document.documentElement.dataset.selftest = f ? `fail: ${f[0].join("+")} (kreeg ${keuzes(f[0]).join()}, verwacht ${f[1]})` : `pass ${t.length}`;
+}
 </script>
 </body>
 </html>
