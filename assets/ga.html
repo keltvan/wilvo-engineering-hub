@@ -22,8 +22,8 @@ img { height: 40px; display: block; margin-bottom: 18px; }
 h1 { margin: 0 0 6px; font: 600 1.5rem/1.2 "Bitter", Georgia, serif; }
 p { margin: 0 0 14px; color: var(--copy); }
 a.btn { display: inline-block; padding: 10px 16px; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: 6px; text-decoration: none; font-weight: 600; }
-a.btn.laden { pointer-events: none; }
-a.btn.laden::before { content: ""; display: inline-block; width: 1em; height: 1em; margin-right: 8px; vertical-align: -.15em; box-sizing: border-box; border: 2px solid var(--line); border-top-color: var(--red); border-radius: 50%; animation: draai .8s linear infinite; }
+.laden { pointer-events: none; }
+.laden::before { content: ""; display: inline-block; width: 1em; height: 1em; margin-right: 8px; vertical-align: -.15em; box-sizing: border-box; border: 2px solid var(--line); border-top-color: var(--red); border-radius: 50%; animation: draai .8s linear infinite; }
 @keyframes draai { to { transform: rotate(360deg); } }
 a { color: var(--link); }
 /* Rode pop-up als de app niet geïnstalleerd is, met een geanimeerde voorbeeld-Chrome (alles in cqw: schaalt mee) */
@@ -134,11 +134,14 @@ try { const t = localStorage.getItem("wilvo.hub.theme"); if (t === "night") docu
 <dialog id="kies" class="popup" aria-labelledby="kies-titel">
   <h2 id="kies-titel">Hoe open je de Hub voortaan?</h2>
   <p>Kies één keer: daarna zie je dit tussenscherm niet meer en opent een link naar de Hub meteen.</p>
-  <form method="dialog" class="knoppen">
+  <div class="knoppen">
     <button type="button" class="wit" id="kies-app">Altijd in de app openen</button>
     <button type="button" class="wit" id="kies-browser">Altijd in de browser openen</button>
-    <button class="rand">Nu niet</button>
-  </form>
+  </div>
+  <div class="knoppen">
+    <button type="button" class="rand" id="nu-app">Alleen nu in de app</button>
+    <button type="button" class="rand" id="nu-browser">Alleen nu in de browser</button>
+  </div>
   <p class="later">Later anders? In de Hub: tandwiel rechtsboven (Instellingen) › Mijn account › vink <b>Links altijd … openen</b> uit.</p>
   <div class="mock uit" role="img" aria-label="Voorbeeld: klik in de Hub rechtsboven op het tandwiel, open Mijn account en vink Links altijd in de app openen uit.">
     <div class="m-tabs"><div class="m-tab"><img src="favicon-32.png" alt="">WILVO | Engineering Hub</div></div>
@@ -201,17 +204,22 @@ else {
   let gekozen = false, reactie = false;
   // Een geïnstalleerde app geeft een vraag van Chrome of de app zelf: beide halen de focus weg. Geen reactie = niet geïnstalleerd.
   addEventListener("blur", () => { if (gekozen) reactie = true; });
-  document.getElementById("app").onclick = e => {
-    e.preventDefault(); gekozen = true; reactie = false;
-    const knop = e.currentTarget;   // laadicoon tijdens het wachten op de app
+  const kies = document.getElementById("kies"), installeer = document.getElementById("installeer"), appKnop = document.getElementById("app");
+  let weg = false;   // app geopend of naar de browser: de keuzemelding mag dicht
+  // Start de app; laadicoon in de knop waarop geklikt is. Geen reactie binnen 2 s = niet geïnstalleerd.
+  const start = knop => {
+    gekozen = true; reactie = false;
+    const tekst = knop.textContent;
     knop.classList.add("laden"); knop.textContent = "App starten…"; knop.setAttribute("aria-busy", "true");
     location.href = "web+wilvo:" + doel;
     setTimeout(() => {
-      knop.classList.remove("laden"); knop.textContent = "Open de app"; knop.removeAttribute("aria-busy");
+      knop.classList.remove("laden"); knop.textContent = tekst; knop.removeAttribute("aria-busy");
       if (reactie || document.hidden) return;
-      document.getElementById("installeer").showModal();
+      installeer.showModal();
     }, 2000);
   };
+  const naarBrowser = () => { weg = true; location.href = DOEL[doel]; };
+  appKnop.onclick = e => { e.preventDefault(); start(appKnop); };
   // Pas sluiten als het tabblad echt naar de achtergrond gaat (de app staat ervoor). NIET bij blur: Chrome vraagt
   // eerst "WILVO Hub openen?" en die vraag haalt ook de focus weg; sluiten zou de vraag (en de app) wegklikken.
   document.addEventListener("visibilitychange", () => {
@@ -219,12 +227,19 @@ else {
     document.getElementById("titel").textContent = "Geopend in de WILVO Hub-app";
     document.getElementById("info").textContent = "Je kunt dit tabblad sluiten.";
     document.getElementById("help").hidden = true;
+    weg = true; kies.close();
     setTimeout(() => window.close(), 300);   // lukt als Epicor het tabblad met een script opende
   });
-  const kies = document.getElementById("kies"), appKnop = document.getElementById("app");
-  document.getElementById("kies-app").onclick = () => { onthoud("app"); kies.close(); appKnop.click(); };
-  document.getElementById("kies-browser").onclick = () => { onthoud("browser"); location.href = DOEL[doel]; };
-  if (keuze === "app") appKnop.click(); else kies.showModal();   // eerste keer (of na Nu niet): vragen
+  // De keuzemelding staat altijd open op het tussenscherm: Esc en sluiten zetten hem terug (behalve na app of browser)
+  kies.addEventListener("cancel", e => e.preventDefault());
+  kies.addEventListener("close", () => { if (!weg) kies.showModal(); });
+  installeer.addEventListener("close", () => { if (!weg && !kies.open) kies.showModal(); });   // na "niet geïnstalleerd" weer kiezen
+  document.getElementById("kies-app").onclick = e => { onthoud("app"); start(e.currentTarget); };
+  document.getElementById("kies-browser").onclick = () => { onthoud("browser"); naarBrowser(); };
+  document.getElementById("nu-app").onclick = e => start(e.currentTarget);
+  document.getElementById("nu-browser").onclick = naarBrowser;
+  document.getElementById("inst-hub").onclick = () => { weg = true; };
+  if (keuze === "app") start(appKnop); else kies.showModal();   // vaste keuze app: meteen starten; anders vragen
 }
 </script>
 </body>
