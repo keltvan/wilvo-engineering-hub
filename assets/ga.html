@@ -86,6 +86,8 @@ a { color: var(--link); }
 .u-body { height: 0; overflow: hidden; animation: u-body 9s infinite; }
 .m-check { position: relative; display: flex; align-items: center; gap: 1.4cqw; padding: 1cqw 0 1.4cqw 3cqw; }
 .m-box { width: 2.6cqw; height: 2.6cqw; border: .3cqw solid #456675; border-radius: .4cqw; box-sizing: border-box; background: #456675; color: #fff; display: grid; place-items: center; font-size: 2cqw; line-height: 1; animation: u-box 9s infinite; }
+.m-tweede { padding-top: 0; }
+.m-tweede .m-box { animation: none; background: #fff; }
 .u-ring2 { left: 1.6cqw; right: .4cqw; top: .2cqw; bottom: .6cqw; animation: u-ring2 9s infinite; }
 .uit .m-cursor { animation: u-cursor 9s infinite; }
 @keyframes u-cursor {
@@ -104,7 +106,7 @@ a { color: var(--link); }
 }
 @keyframes u-ring1 { 0%, 16% { opacity: 0; } 20%, 30% { opacity: 1; } 33%, 100% { opacity: 0; } }
 @keyframes u-panel { 0%, 26% { opacity: 0; transform: translateY(1cqw); } 30%, 88% { opacity: 1; transform: none; } 93%, 100% { opacity: 0; } }
-@keyframes u-body { 0%, 47% { height: 0; } 51%, 100% { height: 6cqw; } }
+@keyframes u-body { 0%, 47% { height: 0; } 51%, 100% { height: 10.4cqw; } }
 @keyframes u-chev { 0%, 47% { transform: none; } 49%, 100% { transform: rotate(90deg); } }
 @keyframes u-box { 0%, 66% { background: #456675; } 67%, 100% { background: #fff; } }
 @keyframes u-ring2 { 0%, 56% { opacity: 0; } 60%, 80% { opacity: 1; } 84%, 100% { opacity: 0; } }
@@ -113,7 +115,7 @@ a { color: var(--link); }
   .m-ring { opacity: 1; }
   .m-cursor { left: 85%; top: 14%; }
   .uit .m-panel, .uit .u-ring2 { opacity: 1; }
-  .uit .u-body { height: 6cqw; }
+  .uit .u-body { height: 10.4cqw; }
   .uit .m-box { background: #fff; }
   .uit .m-row.u-open::before { transform: rotate(90deg); }
   .uit .m-cursor { left: 37%; top: 46.6%; }
@@ -152,7 +154,7 @@ try { const t = localStorage.getItem("wilvo.hub.theme"); if (t === "night") docu
     <div class="m-side"></div>
     <div class="m-tiles"><span></span><span></span><span></span><span></span></div>
     <div class="m-panel"><b>Instellingen</b><div class="m-row u-open">Mijn account</div>
-      <div class="u-body"><div class="m-check"><span class="m-box">✓</span><span>Links altijd in de app openen</span><span class="u-ring u-ring2"></span></div></div>
+      <div class="u-body"><div class="m-check"><span class="m-box">✓</span><span>Links altijd in de app openen</span><span class="u-ring u-ring2"></span></div><div class="m-check m-tweede"><span class="m-box"></span><span>Links altijd in de browser openen</span></div></div>
       <div class="m-row">Op je telefoon</div><div class="m-row">Tegels</div><div class="m-row">Thema</div></div>
     <svg class="m-cursor" viewBox="0 0 16 24"><path d="M1 1v19l5-5 3.5 8 3-1.3L9 14h7z" fill="#fff" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg>
   </div>
