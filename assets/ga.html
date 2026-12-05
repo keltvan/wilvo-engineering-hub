@@ -23,6 +23,7 @@ h1 { margin: 0 0 6px; font: 600 1.5rem/1.2 "Bitter", Georgia, serif; }
 p { margin: 0 0 14px; color: var(--copy); }
 a.btn { display: inline-block; padding: 10px 16px; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: 6px; text-decoration: none; font-weight: 600; }
 a { color: var(--link); }
+.warn { color: var(--ink); border-left: 4px solid var(--red); padding-left: 10px; }
 </style>
 <script>
 try { const t = localStorage.getItem("wilvo.hub.theme"); if (t === "night") document.documentElement.dataset.theme = "night"; else if (t) document.documentElement.dataset.theme = "light"; } catch (_) {}
@@ -55,8 +56,19 @@ const inApp = matchMedia("(display-mode: standalone), (display-mode: window-cont
 if (inApp || q.has("u")) location.replace(DOEL[doel]);   // al in de app: meteen door
 else {
   // Niet vanzelf starten: de gebruiker kiest app of browser; pas na de keuze voor de app het tabblad sluiten
-  let gekozen = false;
-  document.getElementById("app").onclick = e => { e.preventDefault(); gekozen = true; location.href = "web+wilvo:" + doel; };
+  let gekozen = false, reactie = false;
+  // Een geïnstalleerde app geeft een vraag van Chrome of de app zelf: beide halen de focus weg. Geen reactie = niet geïnstalleerd.
+  addEventListener("blur", () => { if (gekozen) reactie = true; });
+  document.getElementById("app").onclick = e => {
+    e.preventDefault(); gekozen = true; reactie = false;
+    location.href = "web+wilvo:" + doel;
+    setTimeout(() => {
+      if (reactie || document.hidden) return;
+      document.getElementById("titel").textContent = "De app is niet gestart";
+      document.getElementById("info").textContent = "De WILVO Hub-app is waarschijnlijk nog niet geïnstalleerd op deze computer. Open de Hub hier in de browser, of installeer eerst de app.";
+      document.getElementById("help").classList.add("warn");
+    }, 2000);
+  };
   // Pas sluiten als het tabblad echt naar de achtergrond gaat (de app staat ervoor). NIET bij blur: Chrome vraagt
   // eerst "WILVO Hub openen?" en die vraag haalt ook de focus weg; sluiten zou de vraag (en de app) wegklikken.
   document.addEventListener("visibilitychange", () => {
