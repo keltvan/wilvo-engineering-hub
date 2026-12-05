@@ -23,7 +23,58 @@ h1 { margin: 0 0 6px; font: 600 1.5rem/1.2 "Bitter", Georgia, serif; }
 p { margin: 0 0 14px; color: var(--copy); }
 a.btn { display: inline-block; padding: 10px 16px; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: 6px; text-decoration: none; font-weight: 600; }
 a { color: var(--link); }
-.warn { color: var(--ink); border-left: 4px solid var(--red); padding-left: 10px; }
+/* Rode pop-up als de app niet geïnstalleerd is, met een geanimeerde voorbeeld-Chrome (alles in cqw: schaalt mee) */
+#installeer { border: 0; border-radius: 10px; padding: 22px; width: min(580px, calc(100% - 32px)); box-sizing: border-box; background: var(--red); color: #fff; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+#installeer::backdrop { background: rgba(20,24,26,.55); }
+#installeer h2 { margin: 0 0 6px; font: 600 1.35rem/1.2 "Bitter", Georgia, serif; }
+#installeer p { color: #fff; margin: 0 0 14px; }
+#installeer .knoppen { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 0; }
+#installeer .knoppen > * { padding: 9px 14px; border-radius: 6px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+#installeer .wit { background: #fff; color: var(--red); border: 0; }
+#installeer .rand { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.75); }
+#installeer .icoon { display: inline-block; width: 1.2em; height: 1.2em; vertical-align: -.25em; background: #fff; color: #5f6368; border-radius: 4px; padding: 1px; }
+.mock { position: relative; aspect-ratio: 16 / 10; container-type: inline-size; background: #f5f3f1; border-radius: 8px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,.25); color: #252b2e; margin-bottom: 14px; }
+.mock > * { position: absolute; }
+.mock img { margin: 0; display: inline-block; }
+.m-tabs { left: 0; right: 0; top: 0; height: 9%; background: #dde3ea; }
+.m-tab { position: absolute; left: 3%; bottom: 0; width: 30%; height: 75%; background: #fff; border-radius: 1.2cqw 1.2cqw 0 0; font-size: 1.9cqw; display: flex; align-items: center; gap: 1cqw; padding-left: 1.8cqw; box-sizing: border-box; white-space: nowrap; overflow: hidden; }
+.m-tab img { height: 2.4cqw; }
+.m-bar { left: 0; right: 0; top: 9%; height: 10%; background: #fff; border-bottom: 1px solid #e3e6e8; }
+.m-url { position: absolute; left: 2%; top: 18%; height: 64%; width: 77%; background: #eef1f4; border-radius: 3cqw; font-size: 2cqw; display: flex; align-items: center; padding-left: 2.5cqw; box-sizing: border-box; color: #3c4043; white-space: nowrap; overflow: hidden; }
+.m-ic { position: absolute; top: 50%; width: 3.4cqw; height: 3.4cqw; transform: translate(-50%, -50%); color: #5f6368; }
+.m-ring { position: absolute; left: 85%; top: 50%; width: 6.4cqw; height: 5.6cqw; transform: translate(-50%, -50%); border: .5cqw solid var(--red); box-sizing: border-box; opacity: 0; animation: m-ring 7s infinite; }
+.m-head { left: 0; right: 0; top: 19%; height: 13%; background: #fff; display: flex; align-items: center; gap: 2cqw; padding-left: 24%; box-sizing: border-box; }
+.m-head img { height: 6cqw; }
+.m-head b { font: 600 3.2cqw/1 "Bitter", Georgia, serif; }
+.m-side { left: 2%; top: 37%; width: 18%; height: 22%; background: repeating-linear-gradient(#fff 0 26%, transparent 26% 37%); }
+.m-tiles { left: 24%; right: 6%; top: 37%; bottom: 5%; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5cqw; }
+.m-tiles span { background: #fff linear-gradient(#cfd6da, #cfd6da) 3cqw 3cqw / 40% 2.4cqw no-repeat; border-left: .7cqw solid #b8cbd3; }
+.m-bubble { right: 2%; top: 20%; width: 40%; background: #fff; border-radius: 1.4cqw; box-shadow: 0 1cqw 3cqw rgba(0,0,0,.25); padding: 2.2cqw; box-sizing: border-box; font-size: 2cqw; opacity: 0; animation: m-bubble 7s infinite; z-index: 2; }
+.m-bubble strong { display: block; font-size: 2.6cqw; margin-bottom: 1.5cqw; }
+.m-app { display: flex; align-items: center; gap: 1.5cqw; margin-bottom: 2.5cqw; }
+.m-app img { height: 4cqw; }
+.m-btns { display: flex; justify-content: flex-end; gap: 1.5cqw; }
+.m-btns span { padding: 1cqw 2cqw; border-radius: 3cqw; border: 1px solid #c4c7c5; color: #0b57d0; }
+.m-btns .m-go { background: #0b57d0; color: #fff; border-color: #0b57d0; }
+.m-cursor { left: 45%; top: 65%; width: 3.6cqw; z-index: 3; transform-origin: 0 0; animation: m-cursor 7s infinite; }
+@keyframes m-cursor {
+  0%        { left: 45%; top: 65%; transform: scale(1); opacity: 0; }
+  5%        { left: 45%; top: 65%; transform: scale(1); opacity: 1; }
+  30%       { left: 85%; top: 14%; transform: scale(1); opacity: 1; }
+  33%       { left: 85%; top: 14%; transform: scale(.8); opacity: 1; }
+  36%, 45%  { left: 85%; top: 14%; transform: scale(1); opacity: 1; }
+  62%       { left: 89%; top: 44%; transform: scale(1); opacity: 1; }
+  65%       { left: 89%; top: 44%; transform: scale(.8); opacity: 1; }
+  68%, 85%  { left: 89%; top: 44%; transform: scale(1); opacity: 1; }
+  92%, 100% { left: 89%; top: 44%; transform: scale(1); opacity: 0; }
+}
+@keyframes m-ring { 0%, 28% { opacity: 0; } 32%, 72% { opacity: 1; } 76%, 100% { opacity: 0; } }
+@keyframes m-bubble { 0%, 36% { opacity: 0; transform: translateY(-1cqw); } 40%, 72% { opacity: 1; transform: none; } 76%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .mock * { animation: none !important; }
+  .m-ring { opacity: 1; }
+  .m-cursor { left: 85%; top: 14%; }
+}
 </style>
 <script>
 try { const t = localStorage.getItem("wilvo.hub.theme"); if (t === "night") document.documentElement.dataset.theme = "night"; else if (t) document.documentElement.dataset.theme = "light"; } catch (_) {}
@@ -37,6 +88,27 @@ try { const t = localStorage.getItem("wilvo.hub.theme"); if (t === "night") docu
   <p><a class="btn" id="app" href="#">Open de app</a> <a class="btn" id="hier" href="../index.html">Open hier in de browser</a></p>
   <p id="help">Start de app niet? Installeer de Hub als app (open de Hub in Chrome of Edge en kies in de adresbalk Installeren). Was hij al geïnstalleerd vóór 27-11-2026, verwijder de app dan en installeer hem opnieuw: pas dan kent hij de links.</p>
 </main>
+<dialog id="installeer" aria-labelledby="inst-titel">
+  <h2 id="inst-titel">De app is niet geïnstalleerd</h2>
+  <p>Installeer de Hub als app: klik in Chrome rechtsboven in de adresbalk op het installeerknopje en daarna op Installeren.</p>
+  <div class="mock" role="img" aria-label="Voorbeeld: op de startpagina van de Hub klik je rechtsboven in de adresbalk op het installeerknopje, daarna op Installeren.">
+    <div class="m-tabs"><div class="m-tab"><img src="favicon-32.png" alt="">WILVO | Engineering Hub</div></div>
+    <div class="m-bar">
+      <div class="m-url">wilvo-engineering.github.io/wilvo-engineering-hub/index.html</div>
+      <svg class="m-ic" style="left:85%" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h8v2H4v10h16v-4h2v4a2 2 0 0 1-2 2h-6v2h3v2H7v-2h3v-2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M17 2h2v6.2l2.3-2.3 1.4 1.4L18 12l-4.7-4.7 1.4-1.4L17 8.2z"/></svg>
+      <svg class="m-ic" style="left:91%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+      <svg class="m-ic" style="left:96.5%" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+      <span class="m-ring"></span>
+    </div>
+    <div class="m-head"><img src="wilvo-logo.svg" alt=""><b>Wat wil je maken?</b></div>
+    <div class="m-side"></div>
+    <div class="m-tiles"><span></span><span></span><span></span><span></span></div>
+    <div class="m-bubble"><strong>App installeren?</strong><div class="m-app"><img src="favicon-32.png" alt="">WILVO Engineering Hub</div><div class="m-btns"><span>Annuleren</span><span class="m-go">Installeren</span></div></div>
+    <svg class="m-cursor" viewBox="0 0 16 24"><path d="M1 1v19l5-5 3.5 8 3-1.3L9 14h7z" fill="#fff" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg>
+  </div>
+  <p>Dat knopje staat ook hier in de adresbalk, op deze pagina. In Edge heet het App beschikbaar.</p>
+  <form method="dialog" class="knoppen"><a class="wit" href="../index.html" id="inst-hub">Open hier in de browser</a><button class="rand">Sluiten</button></form>
+</dialog>
 <script>
 "use strict";
 // naam → pagina (binnen de site); platen en nesting zijn de twee tabbladen van Platen & nesting
@@ -51,7 +123,7 @@ const q = new URLSearchParams(location.search);
 // uit web+wilvo:nesting, web+wilvo://nesting/ of ?naar=nesting alleen het woord; onbekend = de Hub
 const naam = ((q.get("u") || "").replace(/^web[+ ]wilvo:/i, "") || q.get("naar") || "").replace(/[^a-z]/gi, "").toLowerCase();
 const doel = DOEL[naam] ? naam : "hub";
-document.getElementById("hier").href = DOEL[doel];
+document.getElementById("hier").href = document.getElementById("inst-hub").href = DOEL[doel];
 const inApp = matchMedia("(display-mode: standalone), (display-mode: window-controls-overlay)").matches;
 if (inApp || q.has("u")) location.replace(DOEL[doel]);   // al in de app: meteen door
 else {
@@ -64,9 +136,7 @@ else {
     location.href = "web+wilvo:" + doel;
     setTimeout(() => {
       if (reactie || document.hidden) return;
-      document.getElementById("titel").textContent = "De app is niet gestart";
-      document.getElementById("info").textContent = "De WILVO Hub-app is waarschijnlijk nog niet geïnstalleerd op deze computer. Open de Hub hier in de browser, of installeer eerst de app.";
-      document.getElementById("help").classList.add("warn");
+      document.getElementById("installeer").showModal();
     }, 2000);
   };
   // Pas sluiten als het tabblad echt naar de achtergrond gaat (de app staat ervoor). NIET bij blur: Chrome vraagt
