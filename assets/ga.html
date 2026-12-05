@@ -22,6 +22,9 @@ img { height: 40px; display: block; margin-bottom: 18px; }
 h1 { margin: 0 0 6px; font: 600 1.5rem/1.2 "Bitter", Georgia, serif; }
 p { margin: 0 0 14px; color: var(--copy); }
 a.btn { display: inline-block; padding: 10px 16px; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: 6px; text-decoration: none; font-weight: 600; }
+a.btn.laden { pointer-events: none; }
+a.btn.laden::before { content: ""; display: inline-block; width: 1em; height: 1em; margin-right: 8px; vertical-align: -.15em; box-sizing: border-box; border: 2px solid var(--line); border-top-color: var(--red); border-radius: 50%; animation: draai .8s linear infinite; }
+@keyframes draai { to { transform: rotate(360deg); } }
 a { color: var(--link); }
 /* Rode pop-up als de app niet geïnstalleerd is, met een geanimeerde voorbeeld-Chrome (alles in cqw: schaalt mee) */
 #installeer { border: 0; border-radius: 10px; padding: 22px; width: min(580px, calc(100% - 32px)); box-sizing: border-box; background: var(--red); color: #fff; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
@@ -133,8 +136,11 @@ else {
   addEventListener("blur", () => { if (gekozen) reactie = true; });
   document.getElementById("app").onclick = e => {
     e.preventDefault(); gekozen = true; reactie = false;
+    const knop = e.currentTarget;   // laadicoon tijdens het wachten op de app
+    knop.classList.add("laden"); knop.textContent = "App starten…"; knop.setAttribute("aria-busy", "true");
     location.href = "web+wilvo:" + doel;
     setTimeout(() => {
+      knop.classList.remove("laden"); knop.textContent = "Open de app"; knop.removeAttribute("aria-busy");
       if (reactie || document.hidden) return;
       document.getElementById("installeer").showModal();
     }, 2000);
