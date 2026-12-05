@@ -27,15 +27,14 @@ a.btn.laden::before { content: ""; display: inline-block; width: 1em; height: 1e
 @keyframes draai { to { transform: rotate(360deg); } }
 a { color: var(--link); }
 /* Rode pop-up als de app niet geïnstalleerd is, met een geanimeerde voorbeeld-Chrome (alles in cqw: schaalt mee) */
-#installeer { border: 0; border-radius: 10px; padding: 22px; width: min(580px, calc(100% - 32px)); box-sizing: border-box; background: var(--red); color: #fff; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
-#installeer::backdrop { background: rgba(20,24,26,.55); }
-#installeer h2 { margin: 0 0 6px; font: 600 1.35rem/1.2 "Bitter", Georgia, serif; }
-#installeer p { color: #fff; margin: 0 0 14px; }
-#installeer .knoppen { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 0; }
-#installeer .knoppen > * { padding: 9px 14px; border-radius: 6px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
-#installeer .wit { background: #fff; color: var(--red); border: 0; }
-#installeer .rand { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.75); }
-#installeer .icoon { display: inline-block; width: 1.2em; height: 1.2em; vertical-align: -.25em; background: #fff; color: #5f6368; border-radius: 4px; padding: 1px; }
+.popup { border: 0; border-radius: 10px; padding: 22px; width: min(580px, calc(100% - 32px)); box-sizing: border-box; background: var(--red); color: #fff; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.popup::backdrop { background: rgba(20,24,26,.55); }
+.popup h2 { margin: 0 0 6px; font: 600 1.35rem/1.2 "Bitter", Georgia, serif; }
+.popup p { color: #fff; margin: 0 0 14px; }
+.popup .knoppen { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 0; }
+.popup .knoppen > * { padding: 9px 14px; border-radius: 6px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+.popup .wit { background: #fff; color: var(--red); border: 0; }
+.popup .rand { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.75); }
 .mock { position: relative; aspect-ratio: 16 / 10; container-type: inline-size; background: #f5f3f1; border-radius: 8px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,.25); color: #252b2e; margin-bottom: 14px; }
 .mock > * { position: absolute; }
 .mock img { margin: 0; display: inline-block; }
@@ -73,10 +72,51 @@ a { color: var(--link); }
 }
 @keyframes m-ring { 0%, 28% { opacity: 0; } 32%, 72% { opacity: 1; } 76%, 100% { opacity: 0; } }
 @keyframes m-bubble { 0%, 36% { opacity: 0; transform: translateY(-1cqw); } 40%, 72% { opacity: 1; transform: none; } 76%, 100% { opacity: 0; } }
+/* Tweede voorbeeld (.uit, 9 s): in de Hub tandwiel › Mijn account › vinkje Links altijd … openen uit */
+.popup .later { margin: 18px 0 8px; }
+.m-avatar { position: absolute; left: 87%; top: 50%; width: 4.4cqw; height: 4.4cqw; transform: translate(-50%, -50%); border-radius: 50%; background: #b8cbd3; }
+.m-gear { position: absolute; left: 93%; top: 50%; width: 3.6cqw; height: 3.6cqw; transform: translate(-50%, -50%); color: #5f6368; }
+.u-ring { position: absolute; border: .5cqw solid var(--red); box-sizing: border-box; opacity: 0; }
+.u-ring1 { left: 93%; top: 50%; width: 6.4cqw; height: 6.4cqw; transform: translate(-50%, -50%); animation: u-ring1 9s infinite; }
+.m-panel { left: 30%; top: 22%; width: 44%; background: #fff; box-shadow: 0 1cqw 4cqw rgba(0,0,0,.3); padding: 2.4cqw 2.8cqw; box-sizing: border-box; font-size: 2cqw; z-index: 2; opacity: 0; animation: u-panel 9s infinite; }
+.m-panel b { display: block; font: 600 2.8cqw/1.2 "Bitter", Georgia, serif; margin-bottom: 1.6cqw; }
+.m-row { border-top: 1px solid #e3e6e8; padding: 1.3cqw 0; font-weight: 600; }
+.m-row::before { content: "▸"; display: inline-block; margin-right: 1.2cqw; color: #78838a; }
+.m-row.u-open::before { animation: u-chev 9s infinite; }
+.u-body { height: 0; overflow: hidden; animation: u-body 9s infinite; }
+.m-check { position: relative; display: flex; align-items: center; gap: 1.4cqw; padding: 1cqw 0 1.4cqw 3cqw; }
+.m-box { width: 2.6cqw; height: 2.6cqw; border: .3cqw solid #456675; border-radius: .4cqw; box-sizing: border-box; background: #456675; color: #fff; display: grid; place-items: center; font-size: 2cqw; line-height: 1; animation: u-box 9s infinite; }
+.u-ring2 { left: 1.6cqw; right: .4cqw; top: .2cqw; bottom: .6cqw; animation: u-ring2 9s infinite; }
+.uit .m-cursor { animation: u-cursor 9s infinite; }
+@keyframes u-cursor {
+  0%        { left: 50%; top: 70%; transform: scale(1); opacity: 0; }
+  4%        { left: 50%; top: 70%; transform: scale(1); opacity: 1; }
+  22%       { left: 93%; top: 25.5%; transform: scale(1); opacity: 1; }
+  24%       { left: 93%; top: 25.5%; transform: scale(.8); opacity: 1; }
+  27%, 34%  { left: 93%; top: 25.5%; transform: scale(1); opacity: 1; }
+  44%       { left: 42%; top: 38%; transform: scale(1); opacity: 1; }
+  46%       { left: 42%; top: 38%; transform: scale(.8); opacity: 1; }
+  49%, 54%  { left: 42%; top: 38%; transform: scale(1); opacity: 1; }
+  64%       { left: 37%; top: 46.6%; transform: scale(1); opacity: 1; }
+  66%       { left: 37%; top: 46.6%; transform: scale(.8); opacity: 1; }
+  69%, 86%  { left: 37%; top: 46.6%; transform: scale(1); opacity: 1; }
+  92%, 100% { left: 37%; top: 46.6%; transform: scale(1); opacity: 0; }
+}
+@keyframes u-ring1 { 0%, 16% { opacity: 0; } 20%, 30% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@keyframes u-panel { 0%, 26% { opacity: 0; transform: translateY(1cqw); } 30%, 88% { opacity: 1; transform: none; } 93%, 100% { opacity: 0; } }
+@keyframes u-body { 0%, 47% { height: 0; } 51%, 100% { height: 6cqw; } }
+@keyframes u-chev { 0%, 47% { transform: none; } 49%, 100% { transform: rotate(90deg); } }
+@keyframes u-box { 0%, 66% { background: #456675; } 67%, 100% { background: #fff; } }
+@keyframes u-ring2 { 0%, 56% { opacity: 0; } 60%, 80% { opacity: 1; } 84%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .mock * { animation: none !important; }
+  .mock *, .mock *::before { animation: none !important; }
   .m-ring { opacity: 1; }
   .m-cursor { left: 85%; top: 14%; }
+  .uit .m-panel, .uit .u-ring2 { opacity: 1; }
+  .uit .u-body { height: 6cqw; }
+  .uit .m-box { background: #fff; }
+  .uit .m-row.u-open::before { transform: rotate(90deg); }
+  .uit .m-cursor { left: 37%; top: 46.6%; }
 }
 </style>
 <script>
@@ -91,7 +131,30 @@ try { const t = localStorage.getItem("wilvo.hub.theme"); if (t === "night") docu
   <p><a class="btn" id="app" href="#">Open de app</a> <a class="btn" id="hier" href="../index.html">Open hier in de browser</a></p>
   <p id="help">Start de app niet? Installeer de Hub als app (open de Hub in Chrome of Edge en kies in de adresbalk Installeren). Was hij al geïnstalleerd vóór 27-11-2026, verwijder de app dan en installeer hem opnieuw: pas dan kent hij de links.</p>
 </main>
-<dialog id="installeer" aria-labelledby="inst-titel">
+<dialog id="kies" class="popup" aria-labelledby="kies-titel">
+  <h2 id="kies-titel">Hoe open je de Hub voortaan?</h2>
+  <p>Kies één keer: daarna zie je dit tussenscherm niet meer en opent een link naar de Hub meteen.</p>
+  <form method="dialog" class="knoppen">
+    <button type="button" class="wit" id="kies-app">Altijd in de app openen</button>
+    <button type="button" class="wit" id="kies-browser">Altijd in de browser openen</button>
+    <button class="rand">Nu niet</button>
+  </form>
+  <p class="later">Later anders? In de Hub: tandwiel rechtsboven (Instellingen) › Mijn account › vink <b>Links altijd … openen</b> uit.</p>
+  <div class="mock uit" role="img" aria-label="Voorbeeld: klik in de Hub rechtsboven op het tandwiel, open Mijn account en vink Links altijd in de app openen uit.">
+    <div class="m-tabs"><div class="m-tab"><img src="favicon-32.png" alt="">WILVO | Engineering Hub</div></div>
+    <div class="m-bar"><div class="m-url">wilvo-engineering.github.io/wilvo-engineering-hub/index.html</div></div>
+    <div class="m-head"><img src="wilvo-logo.svg" alt=""><b>Wat wil je maken?</b><span class="m-avatar"></span>
+      <svg class="m-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span class="u-ring u-ring1"></span></div>
+    <div class="m-side"></div>
+    <div class="m-tiles"><span></span><span></span><span></span><span></span></div>
+    <div class="m-panel"><b>Instellingen</b><div class="m-row u-open">Mijn account</div>
+      <div class="u-body"><div class="m-check"><span class="m-box">✓</span><span>Links altijd in de app openen</span><span class="u-ring u-ring2"></span></div></div>
+      <div class="m-row">Op je telefoon</div><div class="m-row">Tegels</div><div class="m-row">Thema</div></div>
+    <svg class="m-cursor" viewBox="0 0 16 24"><path d="M1 1v19l5-5 3.5 8 3-1.3L9 14h7z" fill="#fff" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg>
+  </div>
+</dialog>
+<dialog id="installeer" class="popup" aria-labelledby="inst-titel">
   <h2 id="inst-titel">De app is niet geïnstalleerd</h2>
   <p>Installeer de Hub als app: klik in Chrome rechtsboven in de adresbalk op het installeerknopje en daarna op Installeren.</p>
   <div class="mock" role="img" aria-label="Voorbeeld: op de startpagina van de Hub klik je rechtsboven in de adresbalk op het installeerknopje, daarna op Installeren.">
@@ -128,9 +191,13 @@ const naam = ((q.get("u") || "").replace(/^web[+ ]wilvo:/i, "") || q.get("naar")
 const doel = DOEL[naam] ? naam : "hub";
 document.getElementById("hier").href = document.getElementById("inst-hub").href = DOEL[doel];
 const inApp = matchMedia("(display-mode: standalone), (display-mode: window-controls-overlay)").matches;
-if (inApp || q.has("u")) location.replace(DOEL[doel]);   // al in de app: meteen door
+// Vaste keuze uit de pop-up kies: "app" of "browser" (alleen in deze browser); uit te zetten in de Hub, Instellingen › Mijn account
+const KEUZE = "wilvo.hub.links";
+const keuze = (() => { try { return localStorage.getItem(KEUZE); } catch (_) { return null; } })();
+const onthoud = k => { try { localStorage.setItem(KEUZE, k); } catch (_) { /* niet onthouden */ } };
+if (inApp || q.has("u") || keuze === "browser") location.replace(DOEL[doel]);   // al in de app of altijd browser: meteen door
 else {
-  // Niet vanzelf starten: de gebruiker kiest app of browser; pas na de keuze voor de app het tabblad sluiten
+  // Zonder vaste keuze niet vanzelf starten: de gebruiker kiest app of browser; pas na de keuze voor de app het tabblad sluiten
   let gekozen = false, reactie = false;
   // Een geïnstalleerde app geeft een vraag van Chrome of de app zelf: beide halen de focus weg. Geen reactie = niet geïnstalleerd.
   addEventListener("blur", () => { if (gekozen) reactie = true; });
@@ -154,6 +221,10 @@ else {
     document.getElementById("help").hidden = true;
     setTimeout(() => window.close(), 300);   // lukt als Epicor het tabblad met een script opende
   });
+  const kies = document.getElementById("kies"), appKnop = document.getElementById("app");
+  document.getElementById("kies-app").onclick = () => { onthoud("app"); kies.close(); appKnop.click(); };
+  document.getElementById("kies-browser").onclick = () => { onthoud("browser"); location.href = DOEL[doel]; };
+  if (keuze === "app") appKnop.click(); else kies.showModal();   // eerste keer (of na Nu niet): vragen
 }
 </script>
 </body>
