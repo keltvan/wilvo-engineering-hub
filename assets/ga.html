@@ -6,8 +6,8 @@
 <title>WILVO | Hub openen</title>
 <link rel="icon" href="favicon-32.png">
 <link rel="manifest" href="manifest.webmanifest">
-<!-- Start de geïnstalleerde Hub-app vanuit een link (bijvoorbeeld een tegel in Epicor Kinetic):
-       ga.html?naar=nesting   in een browsertabblad: start de app via web+wilvo:nesting en sluit het tabblad
+<!-- Eén link voor app en browser (bijvoorbeeld een tegel in Epicor Kinetic):
+       ga.html?naar=nesting   in een browsertabblad: vraagt app of browser; app = web+wilvo:nesting en het tabblad sluiten
        ga.html?u=web+wilvo:…  in de app (protocol_handlers in manifest.webmanifest): door naar het hulpmiddel
      Bewust niet versleuteld: alleen doorsturen, geen gegevens. Alleen namen uit DOEL, nooit een vrij adres. -->
 <style>
@@ -31,8 +31,8 @@ try { const t = localStorage.getItem("wilvo.hub.theme"); if (t === "night") docu
 <body>
 <main>
   <img src="wilvo-logo.svg" alt="WILVO">
-  <h1 id="titel">WILVO Hub openen …</h1>
-  <p id="info">De app wordt gestart. Vraagt Chrome of de link WILVO Hub mag openen, kies dan Openen (en vink Altijd toestaan aan).</p>
+  <h1 id="titel">WILVO Hub openen</h1>
+  <p id="info">Open je de Hub in de app of hier in de browser? Vraagt Chrome bij de app of de link WILVO Hub mag openen, kies dan Openen (en vink Altijd toestaan aan).</p>
   <p><a class="btn" id="app" href="#">Open de app</a> <a class="btn" id="hier" href="../index.html">Open hier in de browser</a></p>
   <p id="help">Start de app niet? Installeer de Hub als app (open de Hub in Chrome of Edge en kies in de adresbalk Installeren). Was hij al geïnstalleerd vóór 27-11-2026, verwijder de app dan en installeer hem opnieuw: pas dan kent hij de links.</p>
 </main>
@@ -54,13 +54,13 @@ document.getElementById("hier").href = DOEL[doel];
 const inApp = matchMedia("(display-mode: standalone), (display-mode: window-controls-overlay)").matches;
 if (inApp || q.has("u")) location.replace(DOEL[doel]);   // al in de app: meteen door
 else {
-  const start = () => { location.href = "web+wilvo:" + doel; };   // start de geïnstalleerde app
-  document.getElementById("app").onclick = e => { e.preventDefault(); start(); };
-  start();
+  // Niet vanzelf starten: de gebruiker kiest app of browser; pas na de keuze voor de app het tabblad sluiten
+  let gekozen = false;
+  document.getElementById("app").onclick = e => { e.preventDefault(); gekozen = true; location.href = "web+wilvo:" + doel; };
   // Pas sluiten als het tabblad echt naar de achtergrond gaat (de app staat ervoor). NIET bij blur: Chrome vraagt
   // eerst "WILVO Hub openen?" en die vraag haalt ook de focus weg; sluiten zou de vraag (en de app) wegklikken.
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) return;
+    if (!document.hidden || !gekozen) return;   // naar een ander tabblad gaan vóór de keuze sluit niets
     document.getElementById("titel").textContent = "Geopend in de WILVO Hub-app";
     document.getElementById("info").textContent = "Je kunt dit tabblad sluiten.";
     document.getElementById("help").hidden = true;
